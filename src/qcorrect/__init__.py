@@ -8,6 +8,5 @@ from qcorrect.allocation import (
 )
 from qcorrect.decorator import (
     CodeDefinition,
-    block,
     operation,
 )
