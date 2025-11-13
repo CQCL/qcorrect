@@ -12,7 +12,7 @@ import qcorrect as qct
 N = guppy.nat_var("N")
 
 
-@qct.block
+@guppy.struct
 class CodeBlock(Generic[N]):
     data_qs: array[phys.qubit, N]
 
