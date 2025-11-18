@@ -2,6 +2,7 @@ from typing import Generic, no_type_check
 
 from guppylang.decorator import guppy
 from guppylang.std import quantum as phys
+from guppylang.std.angles import angle
 from guppylang.std.builtins import array, comptime, owned
 
 import qcorrect as qct
@@ -49,6 +50,15 @@ class CodeDef(qct.CodeDefinition):
 
         return circuit
 
+    @qct.operation(op=phys.cx)
+    def rz(self):
+        @guppy
+        @no_type_check
+        def circuit(qb: "CodeBlock[comptime(self.n)]", angle: angle) -> None:
+            phys.rz(qb.data_qs[0], angle)
+
+        return circuit
+
     @qct.operation(op=phys.measure)
     def measure(self):
         @guppy
@@ -71,6 +81,8 @@ def main() -> None:
     q0 = code.zero()
     q1 = code.zero()
     code.cx(q0, q1)
+    a = angle(0.1)
+    code.rz(q0, a)
     code.measure(q0)
     code.measure(q1)
 
